@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --color-accent: #00d4ff;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #09090b;
+  color: #f4f4f5;
+  user-select: none;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+/* High contrast mode */
+.high-contrast * {
+  border-color: white !important;
+}
+.high-contrast button,
+.high-contrast select {
+  border-width: 2px !important;
+  font-weight: bold !important;
+}
+.high-contrast .text-zinc-400,
+.high-contrast .text-zinc-500,
+.high-contrast .text-zinc-600 {
+  color: white !important;
+}
+.high-contrast a,
+.high-contrast [role="link"] {
+  text-decoration: underline !important;
+}
+.high-contrast *:focus-visible {
+  outline: 3px solid #00d4ff !important;
+  outline-offset: 2px !important;
+}
+
+/* Windows forced-colors / high contrast system mode */
+@media (forced-colors: active) {
+  button,
+  select,
+  input {
+    border: 2px solid ButtonText;
+  }
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}

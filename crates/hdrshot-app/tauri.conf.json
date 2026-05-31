@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicoverbruggen/tauri-v2-schema/main/src/tauri-conf.schema.json",
+  "productName": "HDRShot",
+  "version": "0.1.0",
+  "identifier": "com.hdrshot.desktop",
+  "build": {
+    "frontendDist": "../../ui/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev --prefix ../../ui",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "HDRShot",
+        "width": 540,
+        "height": 620,
+        "minWidth": 480,
+        "minHeight": 400,
+        "resizable": true,
+        "decorations": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/256x256.png",
+      "icons/icon.ico"
+    ],
+    "resources": [],
+    "copyright": "© 2025 HDRShot Contributors",
+    "category": "Utility",
+    "shortDescription": "HDR screenshot tool for Windows",
+    "longDescription": "HDRShot captures HDR screens and produces high-quality SDR images with advanced tone mapping algorithms. Supports multiple monitors, region/window/scroll capture, and a built-in editor.",
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "nsis": {
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": null,
+        "sidebarImage": null,
+        "installMode": "currentUser",
+        "languages": ["English", "PortugueseBR"]
+      }
+    }
+  }
+}

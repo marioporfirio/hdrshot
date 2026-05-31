@@ -1,0 +1,36 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node / Frontend
+node_modules/
+ui/dist/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+.env.*
+
+# Tauri build tools
+WixTools/
+
+# Test artifacts
+test_captures/
+test_*.png
+
+# Claude Code
+.claude/
+.remember/

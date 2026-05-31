@@ -1,0 +1,58 @@
+[workspace]
+members = ["crates/hdrshot-core", "crates/hdrshot-cli", "crates/hdrshot-app"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+repository = "https://github.com/marioferpa/hdrshot"
+
+[workspace.dependencies]
+hdrshot-core = { path = "crates/hdrshot-core" }
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff", "exr"] }
+clap = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs-next = "2"
+tokio = { version = "1", features = ["full"] }
+arboard = { version = "3", features = ["image-data"] }
+
+[workspace.dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D11",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Graphics",
+    "Foundation",
+    "Foundation_Collections",
+    "Storage_Streams",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_Devices_Display",
+    "Win32_Graphics_Dwm",
+    "Win32_Media_Audio",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com_StructuredStorage",
+]

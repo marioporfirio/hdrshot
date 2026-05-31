@@ -1,0 +1,28 @@
+[package]
+name = "hdrshot-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "HDRShot desktop application (Tauri backend)"
+
+[dependencies]
+hdrshot-core.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+chrono.workspace = true
+dirs-next.workspace = true
+arboard.workspace = true
+image.workspace = true
+windows = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Registry", "Win32_System_LibraryLoader", "Win32_UI_Input_KeyboardAndMouse"] }
+base64 = "0.22"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
